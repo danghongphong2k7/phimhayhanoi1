@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phim Hay Hà Nội — Top 5 Phim Đáng Xem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0D0B14;
+      --surface: #18142480;
+      --surface-solid: #1A1626;
+      --gold: #F2C14E;
+      --velvet: #B33951;
+      --text: #F5F1E8;
+      --text-muted: #9B93AE;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Work Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: var(--gold);
+      color: #1A1626;
+      padding: 0.6rem 1rem;
+      font-weight: 600;
+      border-radius: 0 0 8px 0;
+      z-index: 10;
+    }
+    .skip-link:focus {
+      left: 0;
+    }
+
+    a { color: var(--gold); }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .mono { font-family: 'Space Mono', monospace; }
+
+    /* ---------- decorative filmstrip ---------- */
+    .filmstrip {
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--bg) 0 7px,
+        var(--gold) 7px 12px
+      );
+      opacity: 0.55;
+    }
+
+    /* ---------- header / marquee ---------- */
+    header.marquee {
+      text-align: center;
+      padding: 3rem 1.5rem 2.5rem;
+      background: radial-gradient(circle at 50% 0%, rgba(242,193,78,0.10), transparent 60%);
+    }
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      color: var(--velvet);
+      margin: 1.6rem 0 0.8rem;
+    }
+    header.marquee h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 0 0 0.9rem;
+    }
+    header.marquee .lede {
+      max-width: 36rem;
+      margin: 0 auto 1.8rem;
+      color: var(--text-muted);
+    }
+
+    nav.jumpnav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      padding: 0;
+      margin: 0;
+    }
+    nav.jumpnav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background: var(--surface-solid);
+      border: 1px solid rgba(242,193,78,0.35);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      text-decoration: none;
+      color: var(--gold);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    nav.jumpnav a:hover {
+      background: var(--gold);
+      color: #1A1626;
+      transform: translateY(-2px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      nav.jumpnav a { transition: none; }
+      nav.jumpnav a:hover { transform: none; }
+    }
+
+    /* ---------- main list ---------- */
+    main {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 1rem;
+    }
+
+    ol.movie-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    ol.movie-list > li {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 1.8rem;
+      align-items: start;
+      scroll-margin-top: 2rem;
+    }
+    @media (max-width: 600px) {
+      ol.movie-list > li {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rank {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 2.6rem;
+      color: var(--velvet);
+      line-height: 1;
+      align-self: center;
+      text-align: right;
+    }
+    @media (max-width: 600px) {
+      .rank { text-align: left; }
+    }
+
+    .poster-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .poster {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px 10px 4px 4px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 24px -10px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: flex-end;
+    }
+    .poster .poster-title {
+      width: 100%;
+      padding: 0.9rem 0.7rem 0.8rem;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.65) 55%);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+      text-align: center;
+    }
+
+    /* ticket perforation under the poster, linking image to caption */
+    .perforation {
+      width: 100%;
+      height: 10px;
+      background: radial-gradient(circle, var(--bg) 4px, transparent 4.2px);
+      background-size: 16px 16px;
+      background-position: center;
+      background-color: var(--surface-solid);
+      margin-top: -1px;
+    }
+
+    /* individual original poster art (CSS-only illustration, no copyrighted imagery) */
+    .poster--1 { background:
+      radial-gradient(circle at 28% 22%, rgba(242,193,78,0.55), transparent 38%),
+      radial-gradient(circle at 72% 64%, rgba(94,150,140,0.55), transparent 45%),
+      linear-gradient(165deg, #123330, #06140F); }
+    .poster--2 { background:
+      linear-gradient(135deg, #232323 50%, #3A3A3A 50%),
+      repeating-linear-gradient(135deg, transparent 0 22px, rgba(179,57,81,0.5) 22px 24px); }
+    .poster--3 { background:
+      repeating-linear-gradient(90deg, #11151C 0 9%, #1E2433 9% 11%),
+      radial-gradient(circle at 50% 6%, rgba(242,193,78,0.5), transparent 55%); }
+    .poster--4 { background:
+      radial-gradient(circle at 20% 30%, rgba(242,193,78,0.55) 5px, transparent 6px) 0 0/40px 40px,
+      radial-gradient(circle at 60% 70%, rgba(242,193,78,0.45) 5px, transparent 6px) 0 0/40px 40px,
+      linear-gradient(180deg, #BFD8A8 0%, #5C8A4A 55%, #2F4F33 100%); }
+    .poster--5 { background:
+      linear-gradient(180deg, #9FC6E0 0%, #DCE9F0 36%, #6B6F76 36.6%, #43464B 100%),
+      repeating-linear-gradient(180deg, transparent 0 18px, rgba(245,241,232,0.7) 18px 30px); }
+
+    .caption {
+      margin: 1.1rem 0 0.4rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+    }
+    .note {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 38rem;
+    }
+
+    /* ---------- footer ---------- */
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      padding: 2rem 1.5rem 2.6rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    footer p { margin: 0.3rem 0; }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Bỏ qua, đến nội dung chính</a>
+
+  <div class="filmstrip" aria-hidden="true"></div>
+
+  <header class="marquee">
+    <p class="eyebrow">Phim Hay Hà Nội</p>
+    <h1>Top 5 phim đáng xem nhất</h1>
+    <p class="lede">Danh sách 5 bộ phim mình mê nhất — từ kinh điển Hollywood, châu Á đến một bộ phim Việt gây thương nhớ.</p>
+    <nav class="jumpnav" aria-label="Đi nhanh đến từng phim">
+      <ul>
+        <li><a href="#phim-1">#1</a></li>
+        <li><a href="#phim-2">#2</a></li>
+        <li><a href="#phim-3">#3</a></li>
+        <li><a href="#phim-4">#4</a></li>
+        <li><a href="#phim-5">#5</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="filmstrip" aria-hidden="true"></div>
+
+  <main id="main">
+    <ol class="movie-list">
+
+      <li id="phim-1">
+        <p class="rank mono">01</p>
+        <div class="poster-wrap">
+          <div class="poster poster--1" role="img" aria-label="Hình minh họa: vầng sáng vàng và xanh ngọc trôi nổi như những linh hồn trong đêm">
+            <p class="poster-title">Spirited Away</p>
+          </div>
+          <div class="perforation" aria-hidden="true"></div>
+        </div>
+        <div>
+          <p class="caption"><em>Spirited Away — Vùng Đất Linh Hồn (2001)</em></p>
+          <p class="note">Một hành trình kỳ ảo của Hayao Miyazaki, nơi cô bé Chihiro lạc vào thế giới linh hồn. Hình ảnh đẹp đến nao lòng, xem bao nhiêu lần cũng không chán.</p>
+        </div>
+      </li>
+
+      <li id="phim-2">
+        <p class="rank mono">02</p>
+        <div class="poster-wrap">
+          <div class="poster poster--2" role="img" aria-label="Hình minh họa: mảng màu xám chia đôi bởi đường chéo đỏ, tượng trưng cho sự phân tầng giai cấp">
+            <p class="poster-title">Parasite</p>
+          </div>
+          <div class="perforation" aria-hidden="true"></div>
+        </div>
+        <div>
+          <p class="caption"><em>Parasite — Ký Sinh Trùng (2019)</em></p>
+          <p class="note">Bộ phim Hàn Quốc giành Oscar Phim Xuất Sắc Nhất, lột tả khoảng cách giàu nghèo qua một câu chuyện vừa hài hước vừa ám ảnh.</p>
+        </div>
+      </li>
+
+      <li id="phim-3">
+        <p class="rank mono">03</p>
+        <div class="poster-wrap">
+          <div class="poster poster--3" role="img" aria-label="Hình minh họa: các thanh dọc như song sắt nhà tù với một vùng sáng vàng phía trên, biểu trưng cho hy vọng">
+            <p class="poster-title">Shawshank Redemption</p>
+          </div>
+          <div class="perforation" aria-hidden="true"></div>
+        </div>
+        <div>
+          <p class="caption"><em>The Shawshank Redemption — Nhà Tù Shawshank (1994)</em></p>
+          <p class="note">Câu chuyện về hy vọng và tự do trong bốn bức tường nhà tù. Một trong những bộ phim được đánh giá cao nhất mọi thời đại.</p>
+        </div>
+      </li>
+
+      <li id="phim-4">
+        <p class="rank mono">04</p>
+        <div class="poster-wrap">
+          <div class="poster poster--4" role="img" aria-label="Hình minh họa: cánh đồng cỏ xanh với những đốm hoa vàng, gợi nhớ khung cảnh làng quê Việt Nam">
+            <p class="poster-title">Tôi Thấy Hoa Vàng<br>Trên Cỏ Xanh</p>
+          </div>
+          <div class="perforation" aria-hidden="true"></div>
+        </div>
+        <div>
+          <p class="caption"><em>Tôi Thấy Hoa Vàng Trên Cỏ Xanh (2015)</em></p>
+          <p class="note">Tuổi thơ miền Trung Việt Nam qua góc nhìn trong trẻo và day dứt. Một bộ phim Việt khiến nhiều người phải rưng rưng.</p>
+        </div>
+      </li>
+
+      <li id="phim-5">
+        <p class="rank mono">05</p>
+        <div class="poster-wrap">
+          <div class="poster poster--5" role="img" aria-label="Hình minh họa: con đường dài dưới bầu trời xanh, gợi nhớ hình ảnh một cuộc hành trình dài">
+            <p class="poster-title">Forrest Gump</p>
+          </div>
+          <div class="perforation" aria-hidden="true"></div>
+        </div>
+        <div>
+          <p class="caption"><em>Forrest Gump (1994)</em></p>
+          <p class="note">Cuộc đời kỳ lạ và cảm động của Forrest Gump đi qua những thập kỷ lịch sử Mỹ. Nhẹ nhàng, hài hước, và lấy nước mắt đúng lúc.</p>
+        </div>
+      </li>
+
+    </ol>
+  </main>
+
+  <div class="filmstrip" aria-hidden="true"></div>
+
+  <footer>
+    <p>Nguồn tham khảo thêm: <a href="https://www.imdb.com/chart/top/" target="_blank" rel="noopener noreferrer">IMDb Top 250 ↗</a></p>
+    <p>Phim Hay Hà Nội — một trang cá nhân nho nhỏ ghi lại những bộ phim đáng xem.</p>
+  </footer>
+
+</body>
+</html>
